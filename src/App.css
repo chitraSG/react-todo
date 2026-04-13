@@ -1,0 +1,153 @@
+/* Layout and form styles — complements styled-components in Task.jsx */
+
+.app {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2.5rem 1.25rem 3rem;
+}
+
+.task-manager {
+  width: 100%;
+  max-width: 32rem;
+  background: color-mix(in srgb, var(--tm-surface) 92%, transparent);
+  border: 1px solid var(--tm-border);
+  border-radius: var(--tm-radius);
+  box-shadow: var(--tm-shadow-md);
+  padding: 1.75rem 1.5rem 2rem;
+  backdrop-filter: blur(12px);
+}
+
+.task-manager-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.task-manager-header h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--tm-text);
+}
+
+.task-manager-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--tm-muted);
+}
+
+.task-form {
+  display: flex;
+  gap: 0.65rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.task-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--tm-text);
+  background: var(--tm-bg);
+  border: 1px solid var(--tm-border);
+  border-radius: 10px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.task-input::placeholder {
+  color: var(--tm-muted);
+  opacity: 0.85;
+}
+
+.task-input:focus {
+  outline: none;
+  border-color: var(--tm-accent);
+  box-shadow: 0 0 0 3px var(--tm-accent-dim);
+}
+
+.task-submit {
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #0a1219;
+  background: var(--tm-accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.task-submit:hover {
+  filter: brightness(1.08);
+}
+
+.task-submit:active {
+  transform: scale(0.98);
+}
+
+.task-submit:focus-visible {
+  outline: 2px solid var(--tm-accent);
+  outline-offset: 2px;
+}
+
+.task-list-section {
+  min-height: 2rem;
+}
+
+.task-list-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tm-muted);
+  text-align: left;
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.task-list-item {
+  margin: 0;
+}
+
+.task-list-empty {
+  margin: 0;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--tm-muted);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px dashed var(--tm-border);
+}
+
+@media (max-width: 480px) {
+  .app {
+    padding: 1.25rem 1rem 2rem;
+  }
+
+  .task-manager {
+    padding: 1.35rem 1.1rem 1.65rem;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .task-submit {
+    width: 100%;
+  }
+}
